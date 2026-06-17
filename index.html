@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>برای میا</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0b0015;
+font-family:'Permanent Marker',cursive;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* متن */
+
+.text{
+width:85%;
+font-size:1.6rem;
+line-height:1.8;
+
+text-shadow:
+0 0 10px #ff00de,
+0 0 20px #00eaff;
+
+opacity:0;
+transform:scale(.9);
+animation:show 1s forwards;
+}
+
+@keyframes show{
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* ستاره ها */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.3;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+to{opacity:1;}
+}
+
+/* توت فرنگی */
+
+.strawberry{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:fall linear forwards;
+filter:drop-shadow(0 0 6px #ff3366);
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="text">
+تبریک میگم سال تحصیلی رو با موفقیت به پایان رساندی و باید استراحت کنی خواستم بگم خسته نباشی همیشه یه راه برای سوپرایز پیدا می‌کنم امیدوارم همیشه شاد و موفق باشی میا ...... ببخشید
+</div>
+
+<script>
+
+/* ستاره ها */
+
+for(let i=0;i<40;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.animationDuration=(1+Math.random()*2)+"s";
+document.body.appendChild(star);
+}
+
+/* آتش بازی */
+
+function fire(){
+confetti({
+particleCount:80,
+spread:100,
+origin:{y:0.6}
+});
+}
+
+/* باران توت فرنگی */
+
+function strawberry(){
+
+let s=document.createElement("div");
+s.className="strawberry";
+s.innerHTML="🍓";
+
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(5+Math.random()*3)+"s";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),8000);
+
+}
+
+window.onload=()=>{
+
+setTimeout(fire,500);
+setTimeout(fire,1500);
+setTimeout(fire,2500);
+setTimeout(fire,3500);
+setTimeout(fire,4500);
+
+let rain=setInterval(strawberry,300);
+
+setTimeout(()=>{
+clearInterval(rain);
+},12000);
+
+}
+
+</script>
+
+</body>
+</html>
